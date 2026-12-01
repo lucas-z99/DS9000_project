@@ -7,7 +7,6 @@ from pathlib import Path
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader
 from torch.utils.tensorboard import SummaryWriter
 
 from dataloader import (
@@ -22,7 +21,6 @@ from util import get_device, stay_awake
 
 
 class NN_Classifier(nn.Module):
-
     def __init__(self, n_class, n_input, n1, n2, dropout_p=0):
 
         super().__init__()
@@ -57,9 +55,7 @@ def resume_file(resume):
 
     path = Path(resume)
     if path.suffix.lower() != ".pt" or not path.is_file():
-        raise FileNotFoundError(
-            f"resume must be an existing .pt model file, got {resume}"
-        )
+        raise FileNotFoundError(f"resume must be an existing .pt model file, got {resume}")
     return path
 
 
@@ -112,11 +108,7 @@ def model_checkpoint(
 
 
 def save_run(run_dir, model_path, checkpoint, write_model):
-    preview = {
-        key: value
-        for key, value in checkpoint.items()
-        if key not in ("model", "optimizer")
-    }
+    preview = {key: value for key, value in checkpoint.items() if key not in ("model", "optimizer")}
     Path(run_dir, "config_preview.json").write_text(
         json.dumps(preview, indent=2),
         encoding="utf-8",
@@ -164,7 +156,6 @@ def eval_and_log(step, epoch, loss_value, train_acc):
 
 
 if __name__ == "__main__":
-
     # ---------------------------    RESUME training    ---------------------------
 
     """
@@ -202,12 +193,13 @@ if __name__ == "__main__":
 
     # ---------------------------    command line    ---------------------------
     # optional overrides, for running many configs from a script, eg:
-    #   python3 NN_Classifier.py --n1 1024 --n2 512 --seed 2
+    #   python3 src/NN_Classifier.py --n1 1024 --n2 512 --seed 2
     parser = argparse.ArgumentParser()
     parser.add_argument("--n1", type=int)
     parser.add_argument("--n2", type=int)
     parser.add_argument("--seed", type=int)
     parser.add_argument("--epochs", type=int)
+    parser.add_argument("--runs-dir", default="runs")  # each run gets a folder in here
     args = parser.parse_args()
     n1 = args.n1 if args.n1 is not None else n1
     n2 = args.n2 if args.n2 is not None else n2
@@ -215,7 +207,7 @@ if __name__ == "__main__":
     epochs = args.epochs if args.epochs is not None else epochs
 
     # ---------------------------    Tensorboard    ---------------------------
-    # tensorboard --logdir runs
+    # tensorboard --logdir runs          (or --logdir experiments for the experiment runs)
     # http://localhost:6006/
 
     # ---------------------------    load model    ---------------------------
@@ -227,8 +219,8 @@ if __name__ == "__main__":
     if RESUME is None:
         class_ids = resolve_class_set(use_class_set, label_n)
         n_class = label_n if class_ids is None else len(class_ids)
-        run_dir = Path(
-            f"runs/{image_size}_{run_tag(class_ids, label_n)}_{n1}-{n2}_s{seed}_"
+        run_dir = Path(args.runs_dir) / (
+            f"{image_size}_{run_tag(class_ids, label_n)}_{n1}-{n2}_s{seed}_"
             f"{datetime.now().strftime('%Y%m%d_%H%M%S')}"
         )
         run_dir.mkdir(parents=True, exist_ok=True)
@@ -261,9 +253,7 @@ if __name__ == "__main__":
         class_ids = resolve_class_set(saved_class_set, label_n)
         got = label_n if class_ids is None else len(class_ids)
         if got != n_class:
-            raise ValueError(
-                f"checkpoint n_class={n_class} does not match class_set ({got})"
-            )
+            raise ValueError(f"checkpoint n_class={n_class} does not match class_set ({got})")
         dropout_p = saved.get("dropout_p", dropout_p)
         seed = saved.get("seed", seed)
         torch.manual_seed(seed + saved["epoch"])  # new but repeatable stream
@@ -314,7 +304,7 @@ if __name__ == "__main__":
     finished = False
 
     # ---------------------------    training loop    ---------------------------
-    print(f">> Training start:")
+    print(">> Training start:")
     print(f'(to stop after this epoch, create a "STOP" file in: {run_dir})\n')
 
     def checkpoint_args():
@@ -380,9 +370,7 @@ if __name__ == "__main__":
                 next_epoch = epoch + 1
 
                 # patience. one epoch, one count.
-                if val_loss is not None and (
-                    best_val_loss is None or val_loss < best_val_loss
-                ):
+                if val_loss is not None and (best_val_loss is None or val_loss < best_val_loss):
                     best_val_loss = val_loss
                     patience = patience_max
                     torch.save(checkpoint_args(), run_dir / "best.pt")
@@ -399,7 +387,7 @@ if __name__ == "__main__":
                 stop_file = run_dir / "STOP"
                 if stop_file.is_file():
                     stop_file.unlink()
-                    print(f">> STOP found, ending...")
+                    print(">> STOP found, ending...")
                     break
 
             finished = True
@@ -407,4 +395,4 @@ if __name__ == "__main__":
             write_progress(True)
             tb.close()
 
-    print(f"Total t={(time.time() - t0)/60:.1f} min")
+    print(f"Total t={(time.time() - t0) / 60:.1f} min")

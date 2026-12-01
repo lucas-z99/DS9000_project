@@ -1,6 +1,6 @@
 import csv
-from pathlib import Path
 from collections import Counter
+from pathlib import Path
 
 import torch
 
@@ -14,7 +14,7 @@ DEVICE = get_device()
 
 # ----------------    CONFIG    ----------------
 
-RESUME = "runs/48_3922_20261115_145210 copy/model.pt"
+RESUME = "experiments/layer_size/runs/cnn_48_3922_512-256_s1_20261125_194539/best.pt"
 testset_name = "val"  # test, val
 CN_begin = 155  # before this are +-*\abcd
 
@@ -23,9 +23,7 @@ def evaluate(model, loader, n_class, csv_path=None):
 
     c_appear = torch.zeros(n_class)  # appearance [class1, class2, class3 ..]
     c_correct = torch.zeros(n_class)  # correctness [class1, class2,  class3 ...]
-    c_mistaken_as = [
-        Counter() for _ in range(n_class)
-    ]  # mistaken as [class1, class2,  class3 ...]
+    c_mistaken_as = [Counter() for _ in range(n_class)]  # mistaken as [class1, class2,  class3 ...]
 
     with torch.no_grad():
         for x, y in loader:
@@ -40,9 +38,7 @@ def evaluate(model, loader, n_class, csv_path=None):
 
             # mistake classA as this class [class1, class2, class3 ..]
             # c_mistaken_as[y[~bool_mask]].append(predict[~bool_mask])
-            for true_c, pred_c in zip(
-                y[~bool_mask].tolist(), predict[~bool_mask].tolist()
-            ):
+            for true_c, pred_c in zip(y[~bool_mask].tolist(), predict[~bool_mask].tolist()):
                 c_mistaken_as[true_c][pred_c] += 1
 
     c_acc = c_correct / c_appear  # acc [class1, class2, class3 ..]
@@ -87,6 +83,9 @@ def load_model(resume):
     saved = torch.load(resume_file(resume), map_location="cpu", weights_only=False)
     saved.setdefault("model_type", "mlp")  # old checkpoints are all mlp
     saved.setdefault("image_size", int(saved["n_input"] ** 0.5))
+    saved.setdefault("n_blocks", 3)  # cnn checkpoints before the depth experiment
+    saved.setdefault("n_front_fc", 0)
+    saved.setdefault("residual", False)
     model = build_model(
         saved["model_type"],
         saved["n_class"],
@@ -94,6 +93,11 @@ def load_model(resume):
         saved["n1"],
         saved["n2"],
         dropout_p=0,  # eval: dropout off
+        n_blocks=saved["n_blocks"],
+        n_front_fc=saved["n_front_fc"],
+        residual=saved["residual"],
+        stage_blocks=saved.get("stage_blocks"),
+        skip=saved.get("skip", True),
     )
     model.load_state_dict(saved["model"])
     model.to(DEVICE)
@@ -120,9 +124,11 @@ def count_correct(model, loader, n_class):
 
 
 if __name__ == "__main__":
-
     model, saved = load_model(RESUME)
     loader = load_loader(testset_name, saved)
-    run_name = Path(RESUME).parent.name
-    csv_path = f"eval_result_{run_name}_{testset_name}.csv"
+    run_dir = Path(RESUME).parent
+    # experiments/<name>/runs/<run>/best.pt -> csv goes to experiments/<name>/
+    # runs/<run>/best.pt                    -> csv goes to the project folder
+    out_dir = run_dir.parent.parent if run_dir.parent.name == "runs" else run_dir.parent
+    csv_path = out_dir / f"eval_result_{run_dir.name}_{testset_name}.csv"
     evaluate(model, loader, saved["n_class"], csv_path)

@@ -83,9 +83,7 @@ def stay_awake():
             if kernel32.PowerSetRequest(handle, kind):
                 held.append(kind)
             else:
-                print(
-                    f">> stay awake failed: {ctypes.WinError(ctypes.get_last_error())}"
-                )
+                print(f">> stay awake failed: {ctypes.WinError(ctypes.get_last_error())}")
         yield
     finally:
         for kind in held:

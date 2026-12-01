@@ -1,0 +1,33 @@
+{
+  "n_class": 3922,
+  "class_set": null,
+  "image_size": 48,
+  "n_input": 2304,
+  "n1": 512,
+  "n2": 256,
+  "dropout_p": 0.3,
+  "batch_size": 1024,
+  "val_batch_size": 1024,
+  "step": 32799,
+  "epoch": 39,
+  "train_loss": 0.6784588098526001,
+  "val_acc": 0.8886186770428015,
+  "val_loss": 0.3949791654172355,
+  "val_top5": 0.9826054679500307,
+  "patience": 0,
+  "patience_max": 5,
+  "best_val_loss": 0.3934754764181704,
+  "finished": true,
+  "seed": 2,
+  "model_type": "cnn",
+  "n_blocks": 4,
+  "n_front_fc": 0,
+  "residual": false,
+  "augment": {
+    "rot_deg": 5.0,
+    "shift_px": 2.0,
+    "p": 0.5,
+    "int_shift": true
+  },
+  "n_params": 2712370
+}

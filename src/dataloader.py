@@ -1,8 +1,10 @@
-import numpy as np
+import time
 from pathlib import Path
+
+import numpy as np
 import torch
 from torch.utils.data import DataLoader
-import time
+
 from a1_prepare_data import (
     CLASS_DICT_DIR,
     IMG_RESIZE,
@@ -93,7 +95,7 @@ class ShardDataset:
         so others can __getitem__(i)
 
         split = "train", "val", or "test"
-        image_size picks prepared/<size>/<split>.
+        image_size picks data/prepared/<size>/<split>.
         class_set = None (every class), a range, or a list of class ids.
         Returned labels are remapped to 0 .. n-1.
         """
@@ -136,9 +138,7 @@ class ShardDataset:
             ids = np.array([self.YY[file][row] for file, row in self.index])
             self.index = self.index[self.remap[ids] >= 0]
             if len(self.index) == 0:
-                raise ValueError(
-                    f"no {split} samples in class_set {class_set_note(class_ids)}"
-                )
+                raise ValueError(f"no {split} samples in class_set {class_set_note(class_ids)}")
 
     def __getitem__(self, i):
         file_i, row = self.index[i]

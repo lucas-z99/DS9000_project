@@ -1,9 +1,9 @@
-import struct
-import numpy as np
 import random
-from PIL import Image
+import struct
 from pathlib import Path
-import matplotlib.pyplot as plt
+
+import numpy as np
+from PIL import Image
 
 # ---------------------------------   config   ---------------------------------
 
@@ -13,7 +13,7 @@ max image dim w=215 h=253
 938679 examples
 3922 unique charactors
 """
-RAW_DATA_DIR = Path("raw_dataset")
+RAW_DATA_DIR = Path("data/raw_dataset")
 RAW_TRAIN_DIR = RAW_DATA_DIR / "HWDB1.1trn_gnt"
 RAW_TEST_DIR = RAW_DATA_DIR / "HWDB1.1tst_gnt"
 
@@ -25,8 +25,8 @@ IMG_RESIZE = [128, 96, 64, 48, 32, 24]  # [128, 96, 64, 48, 32, 24]
 # ---------------------------------   config   ---------------------------------
 
 # others
-CLASS_DICT_DIR = Path("label_to_class.txt")
-VAL_LIST_DIR = Path("val_set.txt")
+CLASS_DICT_DIR = Path("data/label_to_class.txt")
+VAL_LIST_DIR = Path("data/val_set.txt")
 
 
 # ---------------------------------   unpack data   ---------------------------------
@@ -34,12 +34,12 @@ VAL_LIST_DIR = Path("val_set.txt")
 
 def split_path(size, split):
     """
-    prepared/<size>/<split>
+    data/prepared/<size>/<split>
     """
 
     if split not in ("train", "val", "test"):
         raise ValueError(f"split must be train, val, or test, got {split}")
-    return (Path("prepared") / str(size) / split).as_posix()
+    return (Path("data/prepared") / str(size) / split).as_posix()
 
 
 def resize_image(image, size):
@@ -84,7 +84,7 @@ def process_gnt_file(gnt_DIR, class_dict, outputs):
         for size, _ in pending:
             buckets[size].append(resize_image(image, size))
 
-    y = np.array([class_dict.get(l, -1) for l in labels])
+    y = np.array([class_dict.get(label, -1) for label in labels])
     w = np.full(len(labels), writer)  # who wrote this
 
     for size, save_dir in pending:
@@ -110,9 +110,9 @@ def _unpack_gnt(path, label_only=False):
                 file.seek(width * height, 1)  # skip images
                 yield label, None
             else:
-                image = np.frombuffer(
-                    file.read(width * height), dtype=np.uint8
-                ).reshape(height, width)
+                image = np.frombuffer(file.read(width * height), dtype=np.uint8).reshape(
+                    height, width
+                )
                 yield label, image
 
 
@@ -157,11 +157,7 @@ def image_padding_test():
 
 
 def safe_file_name(label):
-    if (
-        label
-        and label not in '<>:"/\\|?*'
-        and (label.isalnum() or ord(label[0]) > 0x2E80)
-    ):
+    if label and label not in '<>:"/\\|?*' and (label.isalnum() or ord(label[0]) > 0x2E80):
         return label
     return "U" + "_".join(f"{ord(c):04X}" for c in label)
 
@@ -180,7 +176,7 @@ def build_class_dict():
     if CLASS_DICT_DIR.is_file():
         labels = CLASS_DICT_DIR.read_text(encoding="utf-8").splitlines()
         if labels:
-            print(f">> Class dict loaded")
+            print(">> Class dict loaded")
             return {label: i for i, label in enumerate(labels)}
 
     print("[Notice] Class dict missing, rebuilding... ")
@@ -190,7 +186,7 @@ def build_class_dict():
         for gnt in sorted(f for f in folder.iterdir() if f.is_file()):
             for label, _ in _unpack_gnt(gnt, label_only=True):
                 labels.add(label)
-    class_dict = {l: i for i, l in enumerate(sorted(labels))}
+    class_dict = {label: i for i, label in enumerate(sorted(labels))}
     CLASS_DICT_DIR.write_text("\n".join(class_dict), encoding="utf-8")
 
     print(f"[Notice] Class dict ({len(class_dict)}) saved to {CLASS_DICT_DIR} ")
@@ -248,7 +244,7 @@ def size_ready(size, groups=None):
 def prepare_data():
     """
     Prepare image for requested sizes
-    Saved in: prepared/<size>/{train, val, test}
+    Saved in: data/prepared/<size>/{train, val, test}
     Skip if already there
 
     Load one gnt -> unpack images/label -> pad to 256x256 -> resizes

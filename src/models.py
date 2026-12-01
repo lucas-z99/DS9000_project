@@ -8,7 +8,20 @@ from NN_Classifier import NN_Classifier
 MODEL_TYPES = ("mlp", "cnn")
 
 
-def build_model(model_type, n_class, image_size, n1, n2, dropout_p=0):
+def build_model(
+    model_type,
+    n_class,
+    image_size,
+    n1,
+    n2,
+    dropout_p=0,
+    n_blocks=3,
+    n_front_fc=0,
+    residual=False,
+    stage_blocks=None,
+    skip=True,
+):
+    """n_blocks / n_front_fc / residual are for the CNN only (defaults: the original 3-block CNN)"""
     if model_type == "mlp":
         return NN_Classifier(
             n_class=n_class,
@@ -24,6 +37,11 @@ def build_model(model_type, n_class, image_size, n1, n2, dropout_p=0):
             n1=n1,
             n2=n2,
             dropout_p=dropout_p,
+            n_blocks=n_blocks,
+            n_front_fc=n_front_fc,
+            residual=residual,
+            stage_blocks=stage_blocks,
+            skip=skip,
         )
     raise ValueError(f"model_type must be one of {MODEL_TYPES}, got {model_type}")
 

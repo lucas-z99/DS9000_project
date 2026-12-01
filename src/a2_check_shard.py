@@ -1,12 +1,14 @@
-import numpy as np
 from pathlib import Path
+
+import numpy as np
 from PIL import Image
+
 from a1_prepare_data import (
-    safe_file_name,
-    build_class_dict,
-    split_path,
-    prepare_data,
     IMG_RESIZE,
+    build_class_dict,
+    prepare_data,
+    safe_file_name,
+    split_path,
 )
 
 # ------------------------ check one shard ------------------------

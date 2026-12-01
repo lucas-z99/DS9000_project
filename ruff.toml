@@ -1,0 +1,8 @@
+# Code style for this repo. Format and lint with:
+#   ruff format .
+#   ruff check .
+line-length = 100
+extend-exclude = ["data/prepared", "data/raw_dataset"]
+
+[lint]
+select = ["E", "F", "W", "I"]  # pycodestyle errors / warnings, pyflakes, import order

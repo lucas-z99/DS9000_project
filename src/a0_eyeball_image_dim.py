@@ -1,8 +1,10 @@
 import struct
-import numpy as np
 from pathlib import Path
+
 import matplotlib.pyplot as plt
-from a1_prepare_data import RAW_TRAIN_DIR, RAW_TEST_DIR
+import numpy as np
+
+from a1_prepare_data import RAW_TEST_DIR, RAW_TRAIN_DIR
 
 
 def scan_image_dim():
@@ -24,9 +26,7 @@ def scan_image_dim():
                     if len(header) < 10:
                         break
                     _, _, width, height = struct.unpack("<I2sHH", header)
-                    file.seek(
-                        width * height, 1
-                    )  # skip the pixels, 1 = from current position
+                    file.seek(width * height, 1)  # skip the pixels, 1 = from current position
                     heights.append(height)
                     widths.append(width)
         return np.array(heights), np.array(widths)
@@ -52,9 +52,7 @@ def scan_image_dim():
         cmap="viridis",
     )
     plt.colorbar(label="number of examples (log scale)")
-    plt.plot(
-        [0, 253], [0, 253], "w--", linewidth=0.8
-    )  # square characters sit on this line
+    plt.plot([0, 253], [0, 253], "w--", linewidth=0.8)  # square characters sit on this line
     plt.xlabel("width (px)")
     plt.ylabel("height (px)")
     plt.title("width x height density")

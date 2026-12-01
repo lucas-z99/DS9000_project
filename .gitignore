@@ -221,11 +221,20 @@ __marimo__/
 
 
 # THIS project
-raw_dataset/*
+data/raw_dataset/*
 train_set/*
 test_set/*
 val_set/*
-prepared/
+data/prepared/
 debug/*
-label_to_class.txt
+data/label_to_class.txt
 runs/
+
+# macOS
+.DS_Store
+# model files stay local (a few older best.pt are tracked on purpose)
+*.pt
+# course PDFs stay local
+docs/*.pdf
+# TensorBoard logs of the later experiments stay local (configs are committed with -f)
+experiments/depth/runs_b0k0_standardized/**/events.out.tfevents.*
