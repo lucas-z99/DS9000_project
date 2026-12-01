@@ -3,7 +3,7 @@
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_aug_512-256_s1_20261128_100839/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_aug_512-256_s1_20261128_100839/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=1
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.03}
 >> Params:  2,712,370
@@ -42,7 +42,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_aug_512-256_s1_20261128_100839)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_aug_512-256_s1_20261128_100839)
 
 [0] epoch=0 loss=8.280, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=4.5
 [500] epoch=0 loss=4.319, acc=0.133, val_loss=3.799, val_acc=0.190, val_top5=0.455, t=49.9
@@ -220,190 +220,12 @@ CNN_Classifier(
 >> Patience 5 reached, STOP training
 Total t=78.3 min
 ===== 2026-11-28 11:26:56 end b4k0_aug seed 1 (exit 0)
-===== 2026-11-28 11:26:56 start b4k0_res seed 1
->> Device:  mps
->> Input:   mean=0.0100, std=0.0567
-
-------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_res_512-256_s1_20261128_112656/model.pt
->> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=True, n1=512, n2=256, dropout_p=0.3, seed=1
->> Augment: None
->> Params:  3,540,690
->> Model:
-CNN_Classifier(
-  (features): Sequential(
-    (0): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(1, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (1): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (2): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (4): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (5): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (6): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (7): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (8): Flatten(start_dim=1, end_dim=-1)
-    (9): BatchNorm1d(2304, eps=0.01, momentum=0.1, affine=True, track_running_stats=True)
-  )
-  (front): Sequential()
-  (head): NN_Classifier(
-    (model): Sequential(
-      (0): Linear(in_features=2304, out_features=512, bias=True)
-      (1): ReLU()
-      (2): Linear(in_features=512, out_features=256, bias=True)
-      (3): ReLU()
-      (4): Linear(in_features=256, out_features=3922, bias=True)
-    )
-  )
-)
-
->> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_res_512-256_s1_20261128_112656)
-
-[0] epoch=0 loss=8.286, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=7.5
-[500] epoch=0 loss=2.476, acc=0.398, val_loss=2.449, val_acc=0.407, val_top5=0.722, t=126.1
-[840] epoch=0 loss=1.914, acc=0.532, val_loss=1.235, val_acc=0.669, val_top5=0.905, t=87.4
->> Best val_loss=1.235, saved best.pt
-[1000] epoch=1 loss=1.481, acc=0.621, val_loss=0.923, val_acc=0.749, val_top5=0.940, t=44.0
-[1500] epoch=1 loss=1.222, acc=0.677, val_loss=0.728, val_acc=0.798, val_top5=0.959, t=126.2
-[1681] epoch=1 loss=1.172, acc=0.680, val_loss=0.753, val_acc=0.801, val_top5=0.958, t=48.9
->> Best val_loss=0.753, saved best.pt
-[2000] epoch=2 loss=1.058, acc=0.713, val_loss=0.665, val_acc=0.816, val_top5=0.963, t=82.4
-[2500] epoch=2 loss=0.866, acc=0.761, val_loss=0.547, val_acc=0.848, val_top5=0.973, t=126.1
-[2522] epoch=2 loss=0.993, acc=0.752, val_loss=0.562, val_acc=0.845, val_top5=0.972, t=10.4
->> Best val_loss=0.562, saved best.pt
-[3000] epoch=3 loss=0.903, acc=0.736, val_loss=0.509, val_acc=0.857, val_top5=0.975, t=120.9
-[3363] epoch=3 loss=0.794, acc=0.757, val_loss=0.534, val_acc=0.849, val_top5=0.973, t=92.9
->> Best val_loss=0.534, saved best.pt
-[3500] epoch=4 loss=0.717, acc=0.799, val_loss=0.500, val_acc=0.861, val_top5=0.975, t=38.4
-[4000] epoch=4 loss=0.838, acc=0.776, val_loss=0.477, val_acc=0.865, val_top5=0.977, t=126.2
-[4204] epoch=4 loss=0.714, acc=0.808, val_loss=0.443, val_acc=0.874, val_top5=0.980, t=54.4
->> Best val_loss=0.443, saved best.pt
-[4500] epoch=5 loss=0.759, acc=0.793, val_loss=0.447, val_acc=0.873, val_top5=0.979, t=76.9
-[5000] epoch=5 loss=0.700, acc=0.799, val_loss=0.426, val_acc=0.881, val_top5=0.981, t=126.2
-[5045] epoch=5 loss=0.713, acc=0.813, val_loss=0.407, val_acc=0.885, val_top5=0.982, t=16.0
->> Best val_loss=0.407, saved best.pt
-[5500] epoch=6 loss=0.686, acc=0.819, val_loss=0.411, val_acc=0.883, val_top5=0.982, t=115.3
-[5886] epoch=6 loss=0.613, acc=0.826, val_loss=0.417, val_acc=0.882, val_top5=0.982, t=98.5
-[6000] epoch=7 loss=0.617, acc=0.805, val_loss=0.406, val_acc=0.886, val_top5=0.982, t=32.8
-[6500] epoch=7 loss=0.647, acc=0.827, val_loss=0.442, val_acc=0.878, val_top5=0.979, t=126.1
-[6727] epoch=7 loss=0.704, acc=0.813, val_loss=0.386, val_acc=0.891, val_top5=0.983, t=60.0
->> Best val_loss=0.386, saved best.pt
-[7000] epoch=8 loss=0.666, acc=0.817, val_loss=0.388, val_acc=0.892, val_top5=0.983, t=71.3
-[7500] epoch=8 loss=0.529, acc=0.856, val_loss=0.393, val_acc=0.890, val_top5=0.983, t=126.1
-[7568] epoch=8 loss=0.675, acc=0.813, val_loss=0.395, val_acc=0.889, val_top5=0.982, t=21.5
-[8000] epoch=9 loss=0.530, acc=0.827, val_loss=0.368, val_acc=0.896, val_top5=0.984, t=109.7
-[8409] epoch=9 loss=0.632, acc=0.806, val_loss=0.374, val_acc=0.895, val_top5=0.984, t=104.0
->> Best val_loss=0.374, saved best.pt
-[8500] epoch=10 loss=0.518, acc=0.851, val_loss=0.361, val_acc=0.900, val_top5=0.985, t=27.3
-[9000] epoch=10 loss=0.553, acc=0.838, val_loss=0.359, val_acc=0.899, val_top5=0.985, t=126.2
-[9250] epoch=10 loss=0.647, acc=0.811, val_loss=0.379, val_acc=0.893, val_top5=0.983, t=65.6
-[9500] epoch=11 loss=0.495, acc=0.862, val_loss=0.361, val_acc=0.898, val_top5=0.985, t=65.7
-[10000] epoch=11 loss=0.567, acc=0.840, val_loss=0.346, val_acc=0.903, val_top5=0.986, t=126.1
-[10091] epoch=11 loss=0.621, acc=0.831, val_loss=0.362, val_acc=0.898, val_top5=0.984, t=27.1
->> Best val_loss=0.362, saved best.pt
-[10500] epoch=12 loss=0.474, acc=0.857, val_loss=0.393, val_acc=0.891, val_top5=0.982, t=104.2
-[10932] epoch=12 loss=0.422, acc=0.864, val_loss=0.388, val_acc=0.892, val_top5=0.983, t=109.5
-[11000] epoch=13 loss=0.426, acc=0.879, val_loss=0.359, val_acc=0.902, val_top5=0.985, t=21.7
-[11500] epoch=13 loss=0.491, acc=0.846, val_loss=0.345, val_acc=0.902, val_top5=0.986, t=126.2
-[11773] epoch=13 loss=0.415, acc=0.862, val_loss=0.348, val_acc=0.903, val_top5=0.985, t=71.1
->> Best val_loss=0.348, saved best.pt
-[12000] epoch=14 loss=0.460, acc=0.873, val_loss=0.356, val_acc=0.901, val_top5=0.985, t=60.2
-[12500] epoch=14 loss=0.444, acc=0.873, val_loss=0.343, val_acc=0.905, val_top5=0.986, t=126.1
-[12614] epoch=14 loss=0.552, acc=0.864, val_loss=0.351, val_acc=0.903, val_top5=0.985, t=32.6
-[13000] epoch=15 loss=0.434, acc=0.864, val_loss=0.347, val_acc=0.907, val_top5=0.986, t=98.6
-[13455] epoch=15 loss=0.452, acc=0.852, val_loss=0.349, val_acc=0.904, val_top5=0.985, t=115.1
-[13500] epoch=16 loss=0.359, acc=0.885, val_loss=0.346, val_acc=0.905, val_top5=0.986, t=16.1
-[14000] epoch=16 loss=0.434, acc=0.869, val_loss=0.350, val_acc=0.904, val_top5=0.985, t=126.1
-[14296] epoch=16 loss=0.519, acc=0.847, val_loss=0.332, val_acc=0.908, val_top5=0.987, t=76.7
->> Best val_loss=0.332, saved best.pt
-[14500] epoch=17 loss=0.437, acc=0.866, val_loss=0.342, val_acc=0.908, val_top5=0.987, t=54.6
-[15000] epoch=17 loss=0.361, acc=0.897, val_loss=0.352, val_acc=0.904, val_top5=0.985, t=126.2
-[15137] epoch=17 loss=0.335, acc=0.890, val_loss=0.330, val_acc=0.909, val_top5=0.987, t=38.2
->> Best val_loss=0.330, saved best.pt
-[15500] epoch=18 loss=0.367, acc=0.890, val_loss=0.336, val_acc=0.909, val_top5=0.986, t=93.1
-[15978] epoch=18 loss=0.445, acc=0.875, val_loss=0.327, val_acc=0.911, val_top5=0.987, t=120.7
->> Best val_loss=0.327, saved best.pt
-[16000] epoch=19 loss=0.366, acc=0.880, val_loss=0.335, val_acc=0.908, val_top5=0.987, t=10.6
-[16500] epoch=19 loss=0.326, acc=0.885, val_loss=0.374, val_acc=0.900, val_top5=0.984, t=126.2
-[16819] epoch=19 loss=0.393, acc=0.872, val_loss=0.326, val_acc=0.910, val_top5=0.987, t=82.2
->> Best val_loss=0.326, saved best.pt
-[17000] epoch=20 loss=0.349, acc=0.896, val_loss=0.336, val_acc=0.911, val_top5=0.987, t=49.1
-[17500] epoch=20 loss=0.340, acc=0.903, val_loss=0.322, val_acc=0.912, val_top5=0.987, t=126.2
-[17660] epoch=20 loss=0.382, acc=0.872, val_loss=0.321, val_acc=0.914, val_top5=0.987, t=44.0
->> Best val_loss=0.321, saved best.pt
-[18000] epoch=21 loss=0.329, acc=0.898, val_loss=0.338, val_acc=0.910, val_top5=0.987, t=87.6
-[18500] epoch=21 loss=0.355, acc=0.892, val_loss=0.345, val_acc=0.908, val_top5=0.985, t=126.1
-[18501] epoch=21 loss=0.301, acc=0.921, val_loss=0.339, val_acc=0.910, val_top5=0.986, t=5.3
-[19000] epoch=22 loss=0.333, acc=0.898, val_loss=0.338, val_acc=0.912, val_top5=0.987, t=125.9
-[19342] epoch=22 loss=0.283, acc=0.910, val_loss=0.322, val_acc=0.914, val_top5=0.987, t=87.8
-[19500] epoch=23 loss=0.333, acc=0.899, val_loss=0.335, val_acc=0.912, val_top5=0.987, t=43.4
-[20000] epoch=23 loss=0.389, acc=0.872, val_loss=0.345, val_acc=0.907, val_top5=0.986, t=126.1
-[20183] epoch=23 loss=0.403, acc=0.880, val_loss=0.338, val_acc=0.910, val_top5=0.986, t=49.3
-[20500] epoch=24 loss=0.314, acc=0.896, val_loss=0.327, val_acc=0.914, val_top5=0.987, t=81.9
-[21000] epoch=24 loss=0.335, acc=0.891, val_loss=0.337, val_acc=0.911, val_top5=0.987, t=126.2
-[21024] epoch=24 loss=0.323, acc=0.903, val_loss=0.332, val_acc=0.912, val_top5=0.987, t=10.9
-[21500] epoch=25 loss=0.318, acc=0.899, val_loss=0.338, val_acc=0.912, val_top5=0.987, t=120.3
-[21865] epoch=25 loss=0.388, acc=0.903, val_loss=0.335, val_acc=0.912, val_top5=0.987, t=93.3
->> Patience 5 reached, STOP training
-Total t=94.2 min
-===== 2026-11-28 13:01:10 end b4k0_res seed 1 (exit 0)
 ===== 2026-11-28 13:01:10 start b4k0_aug seed 2
 >> Device:  mps
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_aug_512-256_s2_20261128_130110/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_aug_512-256_s2_20261128_130110/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=2
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.03}
 >> Params:  2,712,370
@@ -442,7 +264,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_aug_512-256_s2_20261128_130110)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_aug_512-256_s2_20261128_130110)
 
 [0] epoch=0 loss=8.277, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=4.2
 [500] epoch=0 loss=4.295, acc=0.137, val_loss=4.147, val_acc=0.153, val_top5=0.385, t=47.7
@@ -590,192 +412,12 @@ CNN_Classifier(
 >> Patience 5 reached, STOP training
 Total t=60.3 min
 ===== 2026-11-28 14:01:30 end b4k0_aug seed 2 (exit 0)
-===== 2026-11-28 14:01:30 start b4k0_res seed 2
->> Device:  mps
->> Input:   mean=0.0100, std=0.0567
-
-------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_res_512-256_s2_20261128_140131/model.pt
->> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=True, n1=512, n2=256, dropout_p=0.3, seed=2
->> Augment: None
->> Params:  3,540,690
->> Model:
-CNN_Classifier(
-  (features): Sequential(
-    (0): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(1, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (1): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (2): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (4): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (5): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (6): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (7): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (8): Flatten(start_dim=1, end_dim=-1)
-    (9): BatchNorm1d(2304, eps=0.01, momentum=0.1, affine=True, track_running_stats=True)
-  )
-  (front): Sequential()
-  (head): NN_Classifier(
-    (model): Sequential(
-      (0): Linear(in_features=2304, out_features=512, bias=True)
-      (1): ReLU()
-      (2): Linear(in_features=512, out_features=256, bias=True)
-      (3): ReLU()
-      (4): Linear(in_features=256, out_features=3922, bias=True)
-    )
-  )
-)
-
->> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_res_512-256_s2_20261128_140131)
-
-[0] epoch=0 loss=8.282, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=7.4
-[500] epoch=0 loss=2.388, acc=0.437, val_loss=1.760, val_acc=0.553, val_top5=0.844, t=126.1
-[840] epoch=0 loss=1.638, acc=0.583, val_loss=1.161, val_acc=0.697, val_top5=0.919, t=87.3
->> Best val_loss=1.161, saved best.pt
-[1000] epoch=1 loss=1.395, acc=0.616, val_loss=1.062, val_acc=0.715, val_top5=0.929, t=44.0
-[1500] epoch=1 loss=1.162, acc=0.672, val_loss=0.715, val_acc=0.805, val_top5=0.962, t=126.0
-[1681] epoch=1 loss=1.019, acc=0.729, val_loss=0.654, val_acc=0.818, val_top5=0.965, t=48.8
->> Best val_loss=0.654, saved best.pt
-[2000] epoch=2 loss=1.084, acc=0.680, val_loss=0.678, val_acc=0.808, val_top5=0.963, t=82.4
-[2500] epoch=2 loss=1.011, acc=0.727, val_loss=0.572, val_acc=0.838, val_top5=0.970, t=126.0
-[2522] epoch=2 loss=0.992, acc=0.742, val_loss=0.564, val_acc=0.842, val_top5=0.970, t=10.4
->> Best val_loss=0.564, saved best.pt
-[3000] epoch=3 loss=0.868, acc=0.767, val_loss=0.522, val_acc=0.853, val_top5=0.974, t=120.7
-[3363] epoch=3 loss=0.904, acc=0.765, val_loss=0.514, val_acc=0.854, val_top5=0.975, t=92.8
->> Best val_loss=0.514, saved best.pt
-[3500] epoch=4 loss=0.741, acc=0.794, val_loss=0.489, val_acc=0.861, val_top5=0.977, t=38.4
-[4000] epoch=4 loss=0.811, acc=0.771, val_loss=0.463, val_acc=0.869, val_top5=0.979, t=126.0
-[4204] epoch=4 loss=0.857, acc=0.777, val_loss=0.466, val_acc=0.868, val_top5=0.979, t=54.4
->> Best val_loss=0.466, saved best.pt
-[4500] epoch=5 loss=0.735, acc=0.789, val_loss=0.440, val_acc=0.874, val_top5=0.980, t=76.8
-[5000] epoch=5 loss=0.759, acc=0.791, val_loss=0.421, val_acc=0.880, val_top5=0.981, t=126.1
-[5045] epoch=5 loss=0.791, acc=0.826, val_loss=0.417, val_acc=0.881, val_top5=0.983, t=15.9
->> Best val_loss=0.417, saved best.pt
-[5500] epoch=6 loss=0.703, acc=0.801, val_loss=0.409, val_acc=0.883, val_top5=0.983, t=117.1
-[5886] epoch=6 loss=0.745, acc=0.806, val_loss=0.401, val_acc=0.886, val_top5=0.983, t=99.5
->> Best val_loss=0.401, saved best.pt
-[6000] epoch=7 loss=0.586, acc=0.827, val_loss=0.400, val_acc=0.886, val_top5=0.983, t=32.9
-[6500] epoch=7 loss=0.622, acc=0.823, val_loss=0.417, val_acc=0.881, val_top5=0.982, t=126.3
-[6727] epoch=7 loss=0.726, acc=0.775, val_loss=0.394, val_acc=0.888, val_top5=0.983, t=60.0
->> Best val_loss=0.394, saved best.pt
-[7000] epoch=8 loss=0.696, acc=0.813, val_loss=0.379, val_acc=0.892, val_top5=0.984, t=71.4
-[7500] epoch=8 loss=0.654, acc=0.818, val_loss=0.374, val_acc=0.893, val_top5=0.984, t=126.3
-[7568] epoch=8 loss=0.652, acc=0.818, val_loss=0.377, val_acc=0.894, val_top5=0.984, t=21.5
->> Best val_loss=0.377, saved best.pt
-[8000] epoch=9 loss=0.648, acc=0.818, val_loss=0.375, val_acc=0.895, val_top5=0.984, t=109.8
-[8409] epoch=9 loss=0.458, acc=0.872, val_loss=0.383, val_acc=0.892, val_top5=0.984, t=104.0
-[8500] epoch=10 loss=0.475, acc=0.853, val_loss=0.367, val_acc=0.896, val_top5=0.985, t=27.3
-[9000] epoch=10 loss=0.570, acc=0.836, val_loss=0.365, val_acc=0.896, val_top5=0.985, t=126.3
-[9250] epoch=10 loss=0.599, acc=0.816, val_loss=0.351, val_acc=0.899, val_top5=0.986, t=65.6
->> Best val_loss=0.351, saved best.pt
-[9500] epoch=11 loss=0.545, acc=0.846, val_loss=0.357, val_acc=0.898, val_top5=0.985, t=65.8
-[10000] epoch=11 loss=0.535, acc=0.845, val_loss=0.348, val_acc=0.900, val_top5=0.986, t=126.2
-[10091] epoch=11 loss=0.504, acc=0.852, val_loss=0.376, val_acc=0.895, val_top5=0.984, t=27.1
-[10500] epoch=12 loss=0.451, acc=0.860, val_loss=0.352, val_acc=0.901, val_top5=0.985, t=105.0
-[10932] epoch=12 loss=0.631, acc=0.824, val_loss=0.342, val_acc=0.903, val_top5=0.986, t=111.1
->> Best val_loss=0.342, saved best.pt
-[11000] epoch=13 loss=0.428, acc=0.865, val_loss=0.366, val_acc=0.898, val_top5=0.985, t=22.1
-[11500] epoch=13 loss=0.463, acc=0.874, val_loss=0.346, val_acc=0.902, val_top5=0.985, t=127.9
-[11773] epoch=13 loss=0.416, acc=0.875, val_loss=0.341, val_acc=0.904, val_top5=0.987, t=72.1
->> Best val_loss=0.341, saved best.pt
-[12000] epoch=14 loss=0.436, acc=0.866, val_loss=0.342, val_acc=0.904, val_top5=0.986, t=61.0
-[12500] epoch=14 loss=0.462, acc=0.859, val_loss=0.337, val_acc=0.905, val_top5=0.987, t=127.9
-[12614] epoch=14 loss=0.501, acc=0.859, val_loss=0.335, val_acc=0.907, val_top5=0.987, t=33.1
->> Best val_loss=0.335, saved best.pt
-[13000] epoch=15 loss=0.474, acc=0.867, val_loss=0.343, val_acc=0.904, val_top5=0.986, t=98.6
-[13455] epoch=15 loss=0.449, acc=0.875, val_loss=0.333, val_acc=0.907, val_top5=0.987, t=115.0
->> Best val_loss=0.333, saved best.pt
-[13500] epoch=16 loss=0.385, acc=0.891, val_loss=0.339, val_acc=0.907, val_top5=0.986, t=16.2
-[14000] epoch=16 loss=0.426, acc=0.877, val_loss=0.336, val_acc=0.907, val_top5=0.986, t=126.1
-[14296] epoch=16 loss=0.445, acc=0.870, val_loss=0.332, val_acc=0.908, val_top5=0.987, t=76.6
->> Best val_loss=0.332, saved best.pt
-[14500] epoch=17 loss=0.371, acc=0.882, val_loss=0.340, val_acc=0.907, val_top5=0.986, t=54.6
-[15000] epoch=17 loss=0.422, acc=0.878, val_loss=0.330, val_acc=0.910, val_top5=0.987, t=126.0
-[15137] epoch=17 loss=0.461, acc=0.867, val_loss=0.335, val_acc=0.908, val_top5=0.986, t=38.2
-[15500] epoch=18 loss=0.438, acc=0.867, val_loss=0.343, val_acc=0.907, val_top5=0.986, t=93.0
-[15978] epoch=18 loss=0.416, acc=0.875, val_loss=0.344, val_acc=0.904, val_top5=0.985, t=120.6
-[16000] epoch=19 loss=0.327, acc=0.904, val_loss=0.331, val_acc=0.908, val_top5=0.987, t=10.5
-[16500] epoch=19 loss=0.392, acc=0.876, val_loss=0.331, val_acc=0.910, val_top5=0.987, t=126.0
-[16819] epoch=19 loss=0.441, acc=0.859, val_loss=0.324, val_acc=0.911, val_top5=0.987, t=82.2
->> Best val_loss=0.324, saved best.pt
-[17000] epoch=20 loss=0.374, acc=0.890, val_loss=0.349, val_acc=0.908, val_top5=0.987, t=49.0
-[17500] epoch=20 loss=0.399, acc=0.892, val_loss=0.325, val_acc=0.910, val_top5=0.987, t=126.0
-[17660] epoch=20 loss=0.326, acc=0.900, val_loss=0.322, val_acc=0.912, val_top5=0.988, t=43.8
->> Best val_loss=0.322, saved best.pt
-[18000] epoch=21 loss=0.331, acc=0.896, val_loss=0.329, val_acc=0.909, val_top5=0.987, t=87.4
-[18500] epoch=21 loss=0.326, acc=0.896, val_loss=0.335, val_acc=0.909, val_top5=0.986, t=126.0
-[18501] epoch=21 loss=0.334, acc=0.882, val_loss=0.333, val_acc=0.910, val_top5=0.986, t=5.3
-[19000] epoch=22 loss=0.356, acc=0.899, val_loss=0.334, val_acc=0.911, val_top5=0.986, t=125.8
-[19342] epoch=22 loss=0.399, acc=0.877, val_loss=0.331, val_acc=0.909, val_top5=0.987, t=87.8
-[19500] epoch=23 loss=0.310, acc=0.896, val_loss=0.326, val_acc=0.913, val_top5=0.987, t=43.4
-[20000] epoch=23 loss=0.283, acc=0.905, val_loss=0.331, val_acc=0.911, val_top5=0.987, t=126.0
-[20183] epoch=23 loss=0.238, acc=0.913, val_loss=0.333, val_acc=0.911, val_top5=0.987, t=49.3
-[20500] epoch=24 loss=0.325, acc=0.891, val_loss=0.330, val_acc=0.911, val_top5=0.987, t=81.8
-[21000] epoch=24 loss=0.294, acc=0.906, val_loss=0.323, val_acc=0.914, val_top5=0.987, t=126.1
-[21024] epoch=24 loss=0.349, acc=0.898, val_loss=0.326, val_acc=0.911, val_top5=0.987, t=10.9
-[21500] epoch=25 loss=0.274, acc=0.912, val_loss=0.323, val_acc=0.914, val_top5=0.988, t=120.3
-[21865] epoch=25 loss=0.325, acc=0.893, val_loss=0.323, val_acc=0.912, val_top5=0.988, t=93.3
->> Patience 5 reached, STOP training
-Total t=94.4 min
-===== 2026-11-28 15:35:54 end b4k0_res seed 2 (exit 0)
 ===== 2026-11-28 15:35:54 start b4k0_aug seed 3
 >> Device:  mps
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_aug_512-256_s3_20261128_153555/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_aug_512-256_s3_20261128_153555/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=3
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.03}
 >> Params:  2,712,370
@@ -814,7 +456,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_aug_512-256_s3_20261128_153555)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_aug_512-256_s3_20261128_153555)
 
 [0] epoch=0 loss=8.284, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=4.3
 [500] epoch=0 loss=4.224, acc=0.129, val_loss=3.558, val_acc=0.227, val_top5=0.513, t=48.5
@@ -920,207 +562,14 @@ CNN_Classifier(
 >> Patience 5 reached, STOP training
 Total t=44.1 min
 ===== 2026-11-28 16:20:01 end b4k0_aug seed 3 (exit 0)
-===== 2026-11-28 16:20:01 start b4k0_res seed 3
->> Device:  mps
->> Input:   mean=0.0100, std=0.0567
-
-------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_res_512-256_s3_20261128_162001/model.pt
->> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=True, n1=512, n2=256, dropout_p=0.3, seed=3
->> Augment: None
->> Params:  3,540,690
->> Model:
-CNN_Classifier(
-  (features): Sequential(
-    (0): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(1, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(1, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(32, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (1): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (2): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(32, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(32, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (3): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (4): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(64, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (5): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (6): ResBlock(
-      (body): Sequential(
-        (0): Conv2d(128, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-        (2): ReLU()
-        (3): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
-        (4): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (shortcut): Sequential(
-        (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
-        (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
-      )
-      (relu): ReLU()
-    )
-    (7): MaxPool2d(kernel_size=2, stride=2, padding=0, dilation=1, ceil_mode=False)
-    (8): Flatten(start_dim=1, end_dim=-1)
-    (9): BatchNorm1d(2304, eps=0.01, momentum=0.1, affine=True, track_running_stats=True)
-  )
-  (front): Sequential()
-  (head): NN_Classifier(
-    (model): Sequential(
-      (0): Linear(in_features=2304, out_features=512, bias=True)
-      (1): ReLU()
-      (2): Linear(in_features=512, out_features=256, bias=True)
-      (3): ReLU()
-      (4): Linear(in_features=256, out_features=3922, bias=True)
-    )
-  )
-)
-
->> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_res_512-256_s3_20261128_162001)
-
-[0] epoch=0 loss=8.288, acc=0.001, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=7.5
-[500] epoch=0 loss=2.364, acc=0.399, val_loss=1.778, val_acc=0.544, val_top5=0.840, t=126.2
-[840] epoch=0 loss=1.664, acc=0.550, val_loss=1.059, val_acc=0.723, val_top5=0.931, t=87.4
->> Best val_loss=1.059, saved best.pt
-[1000] epoch=1 loss=1.445, acc=0.623, val_loss=1.081, val_acc=0.710, val_top5=0.922, t=44.0
-[1500] epoch=1 loss=1.134, acc=0.688, val_loss=0.689, val_acc=0.809, val_top5=0.962, t=126.2
-[1681] epoch=1 loss=1.161, acc=0.688, val_loss=0.670, val_acc=0.815, val_top5=0.964, t=48.9
->> Best val_loss=0.670, saved best.pt
-[2000] epoch=2 loss=1.128, acc=0.698, val_loss=0.625, val_acc=0.828, val_top5=0.967, t=82.4
-[2500] epoch=2 loss=0.975, acc=0.738, val_loss=0.543, val_acc=0.845, val_top5=0.972, t=126.2
-[2522] epoch=2 loss=1.128, acc=0.698, val_loss=0.553, val_acc=0.844, val_top5=0.972, t=10.4
->> Best val_loss=0.553, saved best.pt
-[3000] epoch=3 loss=0.847, acc=0.782, val_loss=0.502, val_acc=0.858, val_top5=0.976, t=120.9
-[3363] epoch=3 loss=0.850, acc=0.780, val_loss=0.563, val_acc=0.842, val_top5=0.971, t=92.9
-[3500] epoch=4 loss=0.871, acc=0.760, val_loss=0.483, val_acc=0.863, val_top5=0.977, t=38.4
-[4000] epoch=4 loss=0.832, acc=0.779, val_loss=0.453, val_acc=0.871, val_top5=0.979, t=126.2
-[4204] epoch=4 loss=0.788, acc=0.798, val_loss=0.462, val_acc=0.871, val_top5=0.979, t=54.4
->> Best val_loss=0.462, saved best.pt
-[4500] epoch=5 loss=0.738, acc=0.797, val_loss=0.450, val_acc=0.874, val_top5=0.979, t=76.9
-[5000] epoch=5 loss=0.667, acc=0.811, val_loss=0.443, val_acc=0.876, val_top5=0.980, t=126.2
-[5045] epoch=5 loss=0.741, acc=0.801, val_loss=0.411, val_acc=0.883, val_top5=0.982, t=16.0
->> Best val_loss=0.411, saved best.pt
-[5500] epoch=6 loss=0.656, acc=0.808, val_loss=0.465, val_acc=0.869, val_top5=0.978, t=115.4
-[5886] epoch=6 loss=0.810, acc=0.798, val_loss=0.403, val_acc=0.888, val_top5=0.982, t=98.5
->> Best val_loss=0.403, saved best.pt
-[6000] epoch=7 loss=0.672, acc=0.817, val_loss=0.430, val_acc=0.878, val_top5=0.981, t=32.9
-[6500] epoch=7 loss=0.626, acc=0.827, val_loss=0.396, val_acc=0.887, val_top5=0.983, t=126.2
-[6727] epoch=7 loss=0.622, acc=0.801, val_loss=0.393, val_acc=0.889, val_top5=0.983, t=60.0
->> Best val_loss=0.393, saved best.pt
-[7000] epoch=8 loss=0.529, acc=0.840, val_loss=0.415, val_acc=0.883, val_top5=0.981, t=71.3
-[7500] epoch=8 loss=0.656, acc=0.828, val_loss=0.393, val_acc=0.889, val_top5=0.983, t=126.2
-[7568] epoch=8 loss=0.618, acc=0.834, val_loss=0.396, val_acc=0.889, val_top5=0.982, t=21.5
-[8000] epoch=9 loss=0.584, acc=0.840, val_loss=0.400, val_acc=0.887, val_top5=0.982, t=109.7
-[8409] epoch=9 loss=0.509, acc=0.847, val_loss=0.391, val_acc=0.890, val_top5=0.983, t=104.0
->> Best val_loss=0.391, saved best.pt
-[8500] epoch=10 loss=0.467, acc=0.858, val_loss=0.378, val_acc=0.895, val_top5=0.984, t=27.3
-[9000] epoch=10 loss=0.538, acc=0.843, val_loss=0.408, val_acc=0.887, val_top5=0.982, t=126.2
-[9250] epoch=10 loss=0.543, acc=0.831, val_loss=0.349, val_acc=0.902, val_top5=0.986, t=65.5
->> Best val_loss=0.349, saved best.pt
-[9500] epoch=11 loss=0.481, acc=0.853, val_loss=0.356, val_acc=0.901, val_top5=0.985, t=65.7
-[10000] epoch=11 loss=0.544, acc=0.843, val_loss=0.372, val_acc=0.896, val_top5=0.984, t=126.2
-[10091] epoch=11 loss=0.601, acc=0.847, val_loss=0.350, val_acc=0.901, val_top5=0.986, t=27.1
-[10500] epoch=12 loss=0.460, acc=0.862, val_loss=0.362, val_acc=0.898, val_top5=0.985, t=104.2
-[10932] epoch=12 loss=0.539, acc=0.834, val_loss=0.345, val_acc=0.904, val_top5=0.985, t=109.6
->> Best val_loss=0.345, saved best.pt
-[11000] epoch=13 loss=0.448, acc=0.868, val_loss=0.352, val_acc=0.902, val_top5=0.985, t=21.7
-[11500] epoch=13 loss=0.438, acc=0.872, val_loss=0.360, val_acc=0.899, val_top5=0.985, t=126.2
-[11773] epoch=13 loss=0.505, acc=0.841, val_loss=0.340, val_acc=0.905, val_top5=0.986, t=71.1
->> Best val_loss=0.340, saved best.pt
-[12000] epoch=14 loss=0.433, acc=0.886, val_loss=0.338, val_acc=0.906, val_top5=0.986, t=60.2
-[12500] epoch=14 loss=0.460, acc=0.868, val_loss=0.340, val_acc=0.905, val_top5=0.986, t=126.2
-[12614] epoch=14 loss=0.448, acc=0.852, val_loss=0.365, val_acc=0.900, val_top5=0.984, t=32.7
-[13000] epoch=15 loss=0.385, acc=0.874, val_loss=0.339, val_acc=0.906, val_top5=0.986, t=98.6
-[13455] epoch=15 loss=0.503, acc=0.854, val_loss=0.336, val_acc=0.907, val_top5=0.986, t=115.2
->> Best val_loss=0.336, saved best.pt
-[13500] epoch=16 loss=0.418, acc=0.872, val_loss=0.332, val_acc=0.908, val_top5=0.987, t=16.2
-[14000] epoch=16 loss=0.491, acc=0.857, val_loss=0.332, val_acc=0.908, val_top5=0.986, t=126.2
-[14296] epoch=16 loss=0.418, acc=0.867, val_loss=0.339, val_acc=0.908, val_top5=0.986, t=76.7
-[14500] epoch=17 loss=0.409, acc=0.876, val_loss=0.338, val_acc=0.909, val_top5=0.986, t=54.6
-[15000] epoch=17 loss=0.421, acc=0.876, val_loss=0.351, val_acc=0.905, val_top5=0.985, t=126.2
-[15137] epoch=17 loss=0.459, acc=0.877, val_loss=0.332, val_acc=0.909, val_top5=0.986, t=38.2
->> Best val_loss=0.332, saved best.pt
-[15500] epoch=18 loss=0.406, acc=0.877, val_loss=0.330, val_acc=0.909, val_top5=0.987, t=93.1
-[15978] epoch=18 loss=0.512, acc=0.854, val_loss=0.335, val_acc=0.908, val_top5=0.986, t=120.7
-[16000] epoch=19 loss=0.338, acc=0.901, val_loss=0.328, val_acc=0.911, val_top5=0.987, t=10.5
-[16500] epoch=19 loss=0.324, acc=0.909, val_loss=0.336, val_acc=0.909, val_top5=0.986, t=126.2
-[16819] epoch=19 loss=0.421, acc=0.877, val_loss=0.332, val_acc=0.911, val_top5=0.986, t=82.2
-[17000] epoch=20 loss=0.343, acc=0.896, val_loss=0.335, val_acc=0.910, val_top5=0.986, t=49.0
-[17500] epoch=20 loss=0.405, acc=0.882, val_loss=0.336, val_acc=0.911, val_top5=0.987, t=126.2
-[17660] epoch=20 loss=0.499, acc=0.864, val_loss=0.326, val_acc=0.912, val_top5=0.987, t=43.8
->> Best val_loss=0.326, saved best.pt
-[18000] epoch=21 loss=0.454, acc=0.872, val_loss=0.329, val_acc=0.911, val_top5=0.987, t=87.5
-[18500] epoch=21 loss=0.322, acc=0.906, val_loss=0.336, val_acc=0.911, val_top5=0.986, t=126.2
-[18501] epoch=21 loss=0.470, acc=0.847, val_loss=0.334, val_acc=0.912, val_top5=0.987, t=5.3
-[19000] epoch=22 loss=0.342, acc=0.885, val_loss=0.329, val_acc=0.913, val_top5=0.987, t=125.9
-[19342] epoch=22 loss=0.403, acc=0.880, val_loss=0.337, val_acc=0.912, val_top5=0.986, t=87.8
-[19500] epoch=23 loss=0.319, acc=0.902, val_loss=0.343, val_acc=0.911, val_top5=0.986, t=43.4
-[20000] epoch=23 loss=0.383, acc=0.893, val_loss=0.335, val_acc=0.912, val_top5=0.987, t=126.2
-[20183] epoch=23 loss=0.269, acc=0.923, val_loss=0.333, val_acc=0.911, val_top5=0.987, t=49.3
-[20500] epoch=24 loss=0.341, acc=0.886, val_loss=0.323, val_acc=0.913, val_top5=0.987, t=81.9
-[21000] epoch=24 loss=0.331, acc=0.907, val_loss=0.322, val_acc=0.914, val_top5=0.987, t=126.2
-[21024] epoch=24 loss=0.324, acc=0.882, val_loss=0.330, val_acc=0.912, val_top5=0.987, t=10.9
-[21500] epoch=25 loss=0.294, acc=0.900, val_loss=0.340, val_acc=0.912, val_top5=0.987, t=120.4
-[21865] epoch=25 loss=0.232, acc=0.926, val_loss=0.325, val_acc=0.913, val_top5=0.987, t=93.4
->> Best val_loss=0.325, saved best.pt
-[22000] epoch=26 loss=0.284, acc=0.911, val_loss=0.326, val_acc=0.915, val_top5=0.987, t=37.9
-[22500] epoch=26 loss=0.298, acc=0.902, val_loss=0.339, val_acc=0.911, val_top5=0.986, t=126.2
-[22706] epoch=26 loss=0.293, acc=0.895, val_loss=0.334, val_acc=0.913, val_top5=0.987, t=54.9
-[23000] epoch=27 loss=0.284, acc=0.909, val_loss=0.331, val_acc=0.913, val_top5=0.987, t=76.4
-[23500] epoch=27 loss=0.345, acc=0.900, val_loss=0.327, val_acc=0.913, val_top5=0.987, t=126.2
-[23547] epoch=27 loss=0.313, acc=0.903, val_loss=0.325, val_acc=0.915, val_top5=0.987, t=16.4
-[24000] epoch=28 loss=0.334, acc=0.894, val_loss=0.334, val_acc=0.913, val_top5=0.987, t=114.8
-[24388] epoch=28 loss=0.355, acc=0.885, val_loss=0.339, val_acc=0.913, val_top5=0.987, t=98.9
-[24500] epoch=29 loss=0.265, acc=0.897, val_loss=0.347, val_acc=0.914, val_top5=0.987, t=32.3
-[25000] epoch=29 loss=0.279, acc=0.910, val_loss=0.325, val_acc=0.915, val_top5=0.987, t=126.2
-[25229] epoch=29 loss=0.284, acc=0.910, val_loss=0.381, val_acc=0.900, val_top5=0.983, t=60.5
-[25500] epoch=30 loss=0.252, acc=0.922, val_loss=0.339, val_acc=0.915, val_top5=0.987, t=70.8
-[26000] epoch=30 loss=0.259, acc=0.920, val_loss=0.359, val_acc=0.911, val_top5=0.986, t=126.2
-[26070] epoch=30 loss=0.354, acc=0.893, val_loss=0.327, val_acc=0.916, val_top5=0.987, t=22.0
->> Patience 5 reached, STOP training
-Total t=112.4 min
-===== 2026-11-28 18:12:26 end b4k0_res seed 3 (exit 0)
 ALL DONE 2026-11-28 18:12:26
 skip b4k0_aug seed 1 (done)
-skip b4k0_res seed 1 (done)
 ===== 2026-11-28 19:25:55 start b4k0_geo seed 1
 >> Device:  mps
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_geo_512-256_s1_20261128_192556/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_geo_512-256_s1_20261128_192556/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=1
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.0}
 >> Params:  2,712,370
@@ -1159,7 +608,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_geo_512-256_s1_20261128_192556)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_geo_512-256_s1_20261128_192556)
 
 [0] epoch=0 loss=8.281, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=4.2
 [500] epoch=0 loss=3.670, acc=0.201, val_loss=2.966, val_acc=0.322, val_top5=0.636, t=48.8
@@ -1270,13 +719,12 @@ CNN_Classifier(
 Total t=44.1 min
 ===== 2026-11-28 20:10:01 end b4k0_geo seed 1 (exit 0)
 skip b4k0_aug seed 2 (done)
-skip b4k0_res seed 2 (done)
 ===== 2026-11-28 20:10:01 start b4k0_geo seed 2
 >> Device:  mps
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_geo_512-256_s2_20261128_201002/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_geo_512-256_s2_20261128_201002/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=2
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.0}
 >> Params:  2,712,370
@@ -1315,7 +763,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_geo_512-256_s2_20261128_201002)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_geo_512-256_s2_20261128_201002)
 
 [0] epoch=0 loss=8.279, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=4.2
 [500] epoch=0 loss=3.708, acc=0.200, val_loss=2.925, val_acc=0.322, val_top5=0.644, t=47.7
@@ -1492,13 +940,12 @@ CNN_Classifier(
 Total t=72.7 min
 ===== 2026-11-28 21:22:43 end b4k0_geo seed 2 (exit 0)
 skip b4k0_aug seed 3 (done)
-skip b4k0_res seed 3 (done)
 ===== 2026-11-28 21:22:43 start b4k0_geo seed 3
 >> Device:  mps
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_geo_512-256_s3_20261128_212243/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_geo_512-256_s3_20261128_212243/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=3
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.0}
 >> Params:  2,712,370
@@ -1537,7 +984,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_geo_512-256_s3_20261128_212243)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_geo_512-256_s3_20261128_212243)
 
 [0] epoch=0 loss=8.284, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.002, t=4.3
 [500] epoch=0 loss=3.545, acc=0.220, val_loss=2.865, val_acc=0.341, val_top5=0.665, t=47.6
@@ -1659,14 +1106,13 @@ Total t=49.6 min
 ===== 2026-11-28 22:12:21 end b4k0_geo seed 3 (exit 0)
 ALL DONE 2026-11-28 22:12:21
 skip b4k0_aug seed 1 (done)
-skip b4k0_res seed 1 (done)
 skip b4k0_geo seed 1 (done)
 ===== 2026-11-28 23:09:09 start b4k0_geop seed 1
 >> Device:  mps
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_geop_512-256_s1_20261128_230909/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_geop_512-256_s1_20261128_230909/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=1
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.0, 'p': 0.5, 'int_shift': True}
 >> Params:  2,712,370
@@ -1705,7 +1151,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_geop_512-256_s1_20261128_230909)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_geop_512-256_s1_20261128_230909)
 
 [0] epoch=0 loss=8.281, acc=0.001, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=4.7
 [500] epoch=0 loss=3.289, acc=0.257, val_loss=2.638, val_acc=0.382, val_top5=0.707, t=48.2
@@ -1865,14 +1311,13 @@ CNN_Classifier(
 Total t=101.9 min
 ===== 2026-11-29 00:51:02 end b4k0_geop seed 1 (exit 0)
 skip b4k0_aug seed 2 (done)
-skip b4k0_res seed 2 (done)
 skip b4k0_geo seed 2 (done)
 ===== 2026-11-29 00:51:02 start b4k0_geop seed 2
 >> Device:  mps
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_geop_512-256_s2_20261129_005103/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_geop_512-256_s2_20261129_005103/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=2
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.0, 'p': 0.5, 'int_shift': True}
 >> Params:  2,712,370
@@ -1911,7 +1356,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_geop_512-256_s2_20261129_005103)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_geop_512-256_s2_20261129_005103)
 
 [0] epoch=0 loss=8.279, acc=0.000, val_loss=8.275, val_acc=0.000, val_top5=0.002, t=5.5
 [500] epoch=0 loss=3.411, acc=0.235, val_loss=2.367, val_acc=0.429, val_top5=0.752, t=78.1
@@ -2045,14 +1490,13 @@ CNN_Classifier(
 Total t=87.8 min
 ===== 2026-11-29 02:18:48 end b4k0_geop seed 2 (exit 0)
 skip b4k0_aug seed 3 (done)
-skip b4k0_res seed 3 (done)
 skip b4k0_geo seed 3 (done)
 ===== 2026-11-29 02:18:48 start b4k0_geop seed 3
 >> Device:  mps
 >> Input:   mean=0.0100, std=0.0567
 
 ------------------   NEW CNN MODEL   ------------------
->> Path:    experiments/aug_resnet/runs/cnn_48_3922_b4k0_geop_512-256_s3_20261129_021849/model.pt
+>> Path:    experiments/augmentation/runs/cnn_48_3922_b4k0_geop_512-256_s3_20261129_021849/model.pt
 >> Config:  n_class=3922, n_blocks=4, n_front_fc=0, residual=False, n1=512, n2=256, dropout_p=0.3, seed=3
 >> Augment: {'rot_deg': 5.0, 'shift_px': 2.0, 'noise_std': 0.0, 'p': 0.5, 'int_shift': True}
 >> Params:  2,712,370
@@ -2091,7 +1535,7 @@ CNN_Classifier(
 )
 
 >> Training start:
-(to stop after this epoch, create a "STOP" file in: experiments/aug_resnet/runs/cnn_48_3922_b4k0_geop_512-256_s3_20261129_021849)
+(to stop after this epoch, create a "STOP" file in: experiments/augmentation/runs/cnn_48_3922_b4k0_geop_512-256_s3_20261129_021849)
 
 [0] epoch=0 loss=8.283, acc=0.001, val_loss=8.275, val_acc=0.000, val_top5=0.001, t=5.4
 [500] epoch=0 loss=2.994, acc=0.270, val_loss=2.215, val_acc=0.463, val_top5=0.785, t=78.4

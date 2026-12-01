@@ -11,8 +11,8 @@ layers, channels 32/64/128/256, a maxpool after each stage) and the shared 512-2
 1 seed each (about 5 to 9 h per run).
 
 Writes (next to this file)
-  resnet34_results.csv   one row per run, plus the 7- and 11-layer reference rows
-                         (mean over 3 seeds) from experiments/aug_resnet/aug_resnet_results.csv
+  resnet34_results.csv   one row per run, plus the 7-layer reference rows
+                         (mean over 3 seeds) from experiments/augmentation/augmentation_results.csv
   resnet34_results.png   left: training loss per epoch, middle: val top-1 per epoch
                          (from the TensorBoard logs), right: val top-1 of every model
 
@@ -35,17 +35,16 @@ from summarize_depth import evaluate_runs, run_info  # noqa: E402
 
 STEPS_PER_EPOCH = 841  # 860,551 train samples / batch 1024, rounded up
 # (key, label, color): no skip = orange (like the FC / MLP side of earlier figures),
-# ResNet = yellow (as in the aug_resnet figure), ResNet + augmentation = aqua.
+# ResNet = yellow, ResNet + augmentation = aqua.
 VARIANTS = [
     ("noskip", "35 layers, no skip", "#e8590c"),
     ("res", "35 layers, ResNet", "#eda100"),
     ("res_aug", "35 layers, ResNet + aug", "#1baf7a"),
 ]
-# reference rows from the aug_resnet experiment (4 conv blocks, 3 seeds)
+# reference rows from the augmentation experiment (4 conv blocks, 3 seeds)
 REFERENCES = [
     ("plain", "7 layers, plain CNN", 7),
     ("aug", "7 layers, plain CNN + aug", 7),
-    ("res", "11 layers, ResNet", 11),
 ]
 
 
@@ -101,7 +100,7 @@ COLUMNS = [
 
 def write_table(runs, path):
     rows = []
-    ref_csv = ROOT / "experiments/aug_resnet/aug_resnet_results.csv"
+    ref_csv = ROOT / "experiments/augmentation/augmentation_results.csv"
     if ref_csv.is_file():
         ref = {r["variant"]: r for r in csv.DictReader(open(ref_csv, encoding="utf-8"))}
         for key, label, layers in REFERENCES:
@@ -204,7 +203,6 @@ def plot(runs, rows, path):
     ref_colors = {
         "7 layers, plain CNN": "#2a78d6",
         "7 layers, plain CNN + aug": "#7fb8e6",
-        "11 layers, ResNet": "#c9a23a",
     }
     for i, row in enumerate(rows):
         c = colors.get(row["model"], ref_colors.get(row["model"], muted))

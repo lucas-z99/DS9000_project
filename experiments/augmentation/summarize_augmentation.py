@@ -1,17 +1,16 @@
 """
-Summarize the augmentation / ResNet experiment: one table, one figure.
+Summarize the augmentation experiment: one table, one figure.
 
-    python3 experiments/aug_resnet/summarize_aug_resnet.py
+    python3 experiments/augmentation/summarize_augmentation.py
 
-Compares three versions of the 4-block CNN with the 512-256 head (b4k0):
+Compares two versions of the 4-block CNN with the 512-256 head (b4k0):
   plain    no augmentation, plain conv blocks   (reused from experiments/depth/runs)
   aug      + small augmentation on half of the train images (rotation, whole-pixel shift)
-  res      ResNet-style blocks, no augmentation
 
 Writes (next to this file)
-  aug_resnet_results.csv   one row per version, mean / std over seeds, and the paired
+  augmentation_results.csv one row per version, mean / std over seeds, and the paired
                            difference to plain (same seed, so the same start weights)
-  aug_resnet_results.png   val top-1, val top-5 and train - val gap, mean +- std and each seed
+  augmentation_results.png val top-1, val top-5 and train - val gap, mean +- std and each seed
 
 Each best.pt is evaluated once in eval mode (on val, and on the first 20 train writers
 for train accuracy). Uses the same code as the depth summary; cached in runs/eval_cache.pt.
@@ -32,18 +31,14 @@ from summarize_depth import evaluate_runs, mean_std, run_info  # noqa: E402
 
 HEAD = (512, 256)
 # (key, label, color). Same colors in every figure of the report: CNN = blue (orange is
-# taken by MLP / FC), augmentation = aqua, ResNet = yellow. This trio passes the
-# color-blind checks; aqua and yellow are light on white, so every point is labeled too.
+# taken by MLP / FC), augmentation = aqua. Aqua is light on white, so every point is labeled.
 VARIANTS = [
     ("plain", "plain CNN", "#2a78d6"),
     ("aug", "+ augmentation", "#1baf7a"),
-    ("res", "ResNet blocks", "#eda100"),
 ]
 
 
 def variant(r):
-    if r["residual"]:
-        return "res"
     if r["augment"]:
         return "aug"
     return "plain"
@@ -62,7 +57,7 @@ def collect(runs_dir, plain_dir):
             elif (info["model_type"], info["head"], info["class_set"]) == ("cnn", HEAD, None) and (
                 info["n_blocks"],
                 info["n_front_fc"],
-            ) == (4, 0):
+            ) == (4, 0) and not info["residual"]:
                 found.append(info)
     return found, unfinished
 
@@ -215,7 +210,7 @@ def plot(rows, path):
                 color=ink,
             )
         ax.set_xticks(range(len(rows)))
-        short = {"plain": "plain CNN", "aug": "+ augmentation", "res": "ResNet"}
+        short = {"plain": "plain CNN", "aug": "+ augmentation"}
         ax.set_xticklabels([short[r["variant"]] for r in rows], fontsize=8, color=ink)
         ax.set_xlim(-0.7, len(rows) - 0.4)
         ax.set_title(title, fontsize=9, color=ink)
@@ -254,14 +249,14 @@ def main():
         print(f">> not finished (left out): {', '.join(unfinished)}")
     if not runs:
         print(">> no finished runs yet. Start the sweep:")
-        print("   bash experiments/aug_resnet/sweep_aug_resnet.sh")
+        print("   bash experiments/augmentation/sweep_augmentation.sh")
         return
     evaluate_runs(runs, runs_dir / "eval_cache.pt")
 
     rows = build_rows(runs)
     out_dir.mkdir(parents=True, exist_ok=True)
-    write_table(rows, out_dir / "aug_resnet_results.csv")
-    plot(rows, out_dir / "aug_resnet_results.png")
+    write_table(rows, out_dir / "augmentation_results.csv")
+    plot(rows, out_dir / "augmentation_results.png")
 
 
 if __name__ == "__main__":

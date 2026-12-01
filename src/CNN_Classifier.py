@@ -6,7 +6,8 @@ CNN training file. Same data, optimizer, early stopping and seeds as the MLP
     python3 src/CNN_Classifier.py --n1 512 --n2 256 --n-blocks 0 --n-front-fc 2 \
         --runs-dir experiments/depth/runs
     python3 src/CNN_Classifier.py --n1 512 --n2 256 --n-blocks 4 --augment    # small augmentation
-    python3 src/CNN_Classifier.py --n1 512 --n2 256 --n-blocks 4 --residual   # ResNet-style blocks
+    python3 src/CNN_Classifier.py --n1 512 --n2 256 --n-blocks 4 --residual \
+        --stage-blocks 3,4,6,3                                                 # 35-layer ResNet
 """
 
 import argparse

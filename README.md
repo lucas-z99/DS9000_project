@@ -73,7 +73,8 @@ in front of the head.
 - **CNN** (`src/CNN_Classifier.py`): `n_blocks` conv blocks [conv 3x3 -> BatchNorm -> ReLU ->
   max-pool 2], channels 32, 64, 128, 256 -> flatten -> BatchNorm -> optional `n_front_fc` extra
   FC layers [Linear(n1) -> BatchNorm -> ReLU] -> the same head as the MLP.
-  - `--residual` replaces each conv block by a residual block (two conv 3x3 + a 1x1 shortcut).
+  - `--residual` replaces each conv block by residual blocks (two conv 3x3 + a shortcut);
+    `--stage-blocks 3,4,6,3` sets how many per stage, and `--no-skip` removes the shortcuts.
   - `--augment` randomly rotates (±5°) and shifts (±2 whole pixels) half of the training
     images; the other half stay unchanged. Validation images are never augmented.
   - With 0 blocks and 0 extra layers the CNN is exactly the MLP (same weights, same results).
@@ -108,7 +109,7 @@ can be stopped and restarted.
 |---|---|---|---|
 | `layer_size/` | Does a wider head help, and can a wide MLP catch up with a CNN? | heads 128-64 to 4096-2048, MLP and 3-block CNN | `bash experiments/layer_size/sweep_mlp.sh`, `sweep_cnn.sh`, then `python3 experiments/layer_size/plot_layer_size.py` |
 | `depth/` | Is adding a conv block worth more than adding an FC layer? | 512-256 head plus 0-4 conv blocks or 0-3 FC layers | `bash experiments/depth/sweep_depth.sh`, then `python3 experiments/depth/summarize_depth.py` |
-| `aug_resnet/` | Do small augmentation or residual blocks help the best CNN? | 4 conv blocks: plain, `--augment`, `--residual` | `bash experiments/aug_resnet/sweep_aug_resnet.sh`, then `python3 experiments/aug_resnet/summarize_aug_resnet.py` |
+| `augmentation/` | Does small augmentation help the best CNN? | 4 conv blocks: plain, `--augment` | `bash experiments/augmentation/sweep_augmentation.sh`, then `python3 experiments/augmentation/summarize_augmentation.py` |
 
 Results (`*_results.csv` and `*_results.png`) are written next to each script. Main validation
 results so far:
